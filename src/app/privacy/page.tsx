@@ -46,15 +46,11 @@ export default function PrivacyPage() {
             <h2 id="who" className="font-display text-xl font-semibold text-white">Who we are</h2>
             <p className="mt-3">
               BUILTWITH is an independent digital solutions agency based in {siteConfig.location.region},{" "}
-              {siteConfig.location.country}. For privacy questions, contact a founder at{" "}
-              <a className="text-brand-200 underline decoration-brand-400/40 underline-offset-2" href={`mailto:${founders[0].email}`}>
-                {founders[0].email}
-              </a>{" "}
-              or{" "}
-              <a className="text-brand-200 underline decoration-brand-400/40 underline-offset-2" href={`mailto:${founders[1].email}`}>
-                {founders[1].email}
+              {siteConfig.location.country}. For privacy questions or enquiries, contact our official business email at{" "}
+              <a className="text-brand-200 underline decoration-brand-400/40 underline-offset-2" href="mailto:builtwith2006@gmail.com">
+                builtwith2006@gmail.com
               </a>
-              . An official business email address will replace these once confirmed.
+              .
             </p>
           </section>
 

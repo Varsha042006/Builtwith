@@ -48,33 +48,6 @@ export function AboutPreview() {
                 How we work
               </Link>
             </div>
-
-            <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-white/8 pt-6">
-              <div>
-                <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  Team
-                </dt>
-                <dd className="mt-1 font-display text-lg text-white">2 founders</dd>
-              </div>
-              <div>
-                <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  Working with
-                </dt>
-                <dd className="mt-1 font-display text-lg text-white">India &amp; worldwide</dd>
-              </div>
-              <div>
-                <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  Focus
-                </dt>
-                <dd className="mt-1 font-display text-lg text-white">Web · AI/ML</dd>
-              </div>
-              <div>
-                <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  Pricing
-                </dt>
-                <dd className="mt-1 font-display text-lg text-white">Custom quotes</dd>
-              </div>
-            </dl>
           </div>
 
           <div className="lg:col-span-7">
@@ -93,18 +66,6 @@ export function AboutPreview() {
                 </Reveal>
               ))}
             </ul>
-
-            <Reveal delay={0.24}>
-              <blockquote className="mt-5 rounded-2xl border border-brand-400/20 bg-brand-500/[0.06] p-5 text-sm leading-relaxed text-slate-300">
-                <p className="font-display text-base text-brand-100">
-                  “We would rather tell you what we can genuinely deliver than win a project on a
-                  promise we cannot keep.”
-                </p>
-                <footer className="mt-3 text-[0.7rem] uppercase tracking-[0.16em] text-slate-500">
-                  The BUILTWITH founding team
-                </footer>
-              </blockquote>
-            </Reveal>
           </div>
         </div>
       </div>

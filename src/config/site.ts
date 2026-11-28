@@ -26,8 +26,8 @@ export const siteConfig = {
   },
   // PLACEHOLDER — official business channels, to be supplied by the founders.
   business: {
-    /** PLACEHOLDER. Display-only fallback when the env var is absent. */
-    email: process.env.NEXT_PUBLIC_BUILTWITH_BUSINESS_EMAIL ?? null,
+    /** Official BUILTWITH business email */
+    email: process.env.NEXT_PUBLIC_BUILTWITH_BUSINESS_EMAIL ?? "builtwith2006@gmail.com",
     /** PLACEHOLDER — E.164 digits only, e.g. 919876543210. */
     whatsappNumber: process.env.NEXT_PUBLIC_BUILTWITH_WHATSAPP_NUMBER ?? null,
     instagram: process.env.NEXT_PUBLIC_BUILTWITH_INSTAGRAM_URL ?? null,

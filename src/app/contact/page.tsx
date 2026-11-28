@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Clock, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { Founders } from "@/components/sections/founders";
-import { ContactSection } from "@/components/sections/contact-section";
 import { Faq } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
 import { founders } from "@/config/founders";
@@ -60,6 +58,29 @@ export default function ContactPage() {
 
           <aside className="space-y-4">
             <div className="card p-5">
+              <h2 className="font-display text-base font-semibold text-white">Official business email</h2>
+              <p className="mt-1.5 text-[0.72rem] leading-relaxed text-slate-400">
+                Primary inbox for client inquiries, scopes, and project agreements.
+              </p>
+              <div className="mt-3.5">
+                <a
+                  href={mailtoHref(siteConfig.business.email ?? "builtwith2006@gmail.com", "Project Enquiry — BUILTWITH")}
+                  className="flex items-center gap-3 rounded-xl border border-brand-400/25 bg-brand-500/10 p-3.5 text-slate-200 transition hover:border-brand-300 hover:bg-brand-500/20 hover:text-white"
+                >
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-500/20 text-brand-300">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[0.66rem] uppercase tracking-wider text-brand-300">Email us directly</p>
+                    <p className="truncate text-xs font-semibold text-white">
+                      {siteConfig.business.email ?? "builtwith2006@gmail.com"}
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div className="card p-5">
               <h2 className="font-display text-base font-semibold text-white">Founder contacts</h2>
               <p className="mt-1.5 text-[0.72rem] leading-relaxed text-slate-500">
                 Approved for public display. These are personal founder details, not official
@@ -90,44 +111,10 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-
-            <div className="rounded-2xl border border-dashed border-white/12 bg-white/[0.02] p-5">
-              <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-slate-400">
-                <ShieldCheck className="h-3.5 w-3.5 text-brand-400" aria-hidden="true" />
-                Official channels
-              </p>
-              <ul className="mt-3 space-y-2.5 text-[0.75rem] text-slate-500">
-                <li className="flex items-start gap-2">
-                  <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" aria-hidden="true" />
-                  <span>
-                    {siteConfig.business.email ?? "Business email"} —{" "}
-                    {siteConfig.business.email ? "official" : "not published yet"}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <MessageCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" aria-hidden="true" />
-                  <span>
-                    WhatsApp Business —{" "}
-                    {siteConfig.business.whatsappNumber ? "configured" : "number not published yet"}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" aria-hidden="true" />
-                  <span>Replies in IST working hours; international calls by arrangement.</span>
-                </li>
-              </ul>
-              <Link
-                href="/privacy"
-                className="mt-3 inline-block text-[0.7rem] text-brand-200 underline decoration-brand-400/40 underline-offset-2"
-              >
-                How we handle your data
-              </Link>
-            </div>
           </aside>
         </div>
       </section>
 
-      <ContactSection />
       <Founders />
       <Faq />
       <CtaBand />

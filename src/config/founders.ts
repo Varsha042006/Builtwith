@@ -1,10 +1,11 @@
 import { founderPhotos } from "@/config/assets";
 
 export type Founder = {
-  id: "nikhil" | "varsha";
+  id: "nikhil" | "varsha" | "nikhil-kp";
   name: string;
   role: string;
   roleShort: string;
+  shortAbout: string;
   initials: string;
   /** Placeholder biography — replace with the founders' approved copy. */
   bio: string;
@@ -29,8 +30,9 @@ export const founders: Founder[] = [
     name: "Nikhil Kulkarni",
     role: "Co-Founder & Full-Stack Developer",
     roleShort: "Full-Stack Developer",
+    shortAbout: "Server architecture, API design, and high-performance production frontend systems.",
     initials: "NK",
-    bio: "Co-founder of BUILTWITH, working across the product from database design and server-side architecture to polished, accessible interfaces. Nikhil focuses on maintainable TypeScript codebases and on translating a client's requirements into software that is dependable in production. Biography pending final copy from the founder.",
+    bio: "Co-founder of BUILTWITH, leading server architecture, API design and modern frontend engineering. Focused on maintainable TypeScript codebases, high-performance systems and dependable production delivery.",
     skills: [
       "Full-stack web development",
       "Next.js & React",
@@ -51,10 +53,11 @@ export const founders: Founder[] = [
   {
     id: "varsha",
     name: "Varsha A.",
-    role: "Co-Founder & Creative Director",
-    roleShort: "Creative Director",
+    role: "Co-Founder & Creative Designer",
+    roleShort: "Creative Designer",
+    shortAbout: "Brand identity, creative direction, interface systems, and memorable user experiences.",
     initials: "VA",
-    bio: "Co-founder of BUILTWITH, shaping the visual and experiential side of every project — brand direction, interface design, layout systems and the small interaction details that make a product feel considered. Varsha works closely with clients to turn their ideas into a clear creative brief. Biography pending final copy from the founder.",
+    bio: "Co-founder of BUILTWITH, shaping the visual identity and user experience of every project — creative direction, UI/UX design, brand systems and interaction details that make digital products memorable.",
     skills: [
       "Brand & visual direction",
       "UI / UX design",
@@ -72,4 +75,33 @@ export const founders: Founder[] = [
     },
     photo: founderPhotos.varsha,
   },
+  {
+    id: "nikhil-kp",
+    name: "Nikhil K P",
+    role: "Co-Founder & Full-Stack Developer",
+    roleShort: "Full-Stack Developer",
+    shortAbout: "Full-stack web architecture, backend scalability, and database engineering.",
+    initials: "NKP",
+    bio: "Co-founder of BUILTWITH, specializing in full-stack architecture, backend systems, database engineering and scalable web applications engineered for long-term growth.",
+    skills: [
+      "Full-stack web development",
+      "Next.js & React",
+      "Backend & API architecture",
+      "Database design & optimization",
+    ],
+    email: "nikhilkpnikhil4@gmail.com",
+    phone: "+91 88674 85119",
+    phoneHref: "+918867485119",
+    location: "India",
+    socials: {
+      linkedin: null,
+      github: null,
+      instagram: null,
+    },
+    photo: founderPhotos["nikhil-kp"],
+  },
 ];
+
+export function getFounder(id: string): Founder | undefined {
+  return founders.find((f) => f.id === id);
+}

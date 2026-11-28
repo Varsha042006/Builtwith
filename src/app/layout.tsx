@@ -87,7 +87,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     email: siteConfig.business.email ?? undefined,
     founder: [
       { "@type": "Person", name: "Nikhil Kulkarni", jobTitle: "Co-Founder & Full-Stack Developer" },
-      { "@type": "Person", name: "Varsha A.", jobTitle: "Co-Founder & Creative Director" },
+      { "@type": "Person", name: "Varsha A.", jobTitle: "Co-Founder & Creative Designer" },
+      { "@type": "Person", name: "Nikhil K P", jobTitle: "Co-Founder & Full-Stack Developer" },
     ],
     knowsAbout: [
       "Web development",
@@ -98,6 +99,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       "Technical SEO",
     ],
     contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: "builtwith2006@gmail.com",
+        areaServed: "Worldwide",
+        availableLanguage: ["English"],
+      },
       {
         "@type": "ContactPoint",
         contactType: "sales",
@@ -111,6 +119,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         contactType: "design",
         email: "varshvarsha507@gmail.com",
         telephone: "+91-9964148474",
+        areaServed: "Worldwide",
+        availableLanguage: ["English"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "technical",
+        email: "nikhilkpnikhil4@gmail.com",
+        telephone: "+91-8867485119",
         areaServed: "Worldwide",
         availableLanguage: ["English"],
       },

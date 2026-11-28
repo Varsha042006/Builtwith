@@ -71,16 +71,21 @@ export const heroVideo = {
   credit: "Original BUILTWITH motion reference — not yet supplied",
 };
 
-export const founderPhotos: Record<"nikhil" | "varsha", FounderPhoto> = {
+export const founderPhotos: Record<"nikhil" | "varsha" | "nikhil-kp", FounderPhoto> = {
   nikhil: {
-    src: null,
+    src: "/team/nikhil-kulkarni.jpeg",
     alt: "Portrait of Nikhil Kulkarni, Co-Founder & Full-Stack Developer",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   varsha: {
-    src: null,
-    alt: "Portrait of Varsha A., Co-Founder & Creative Director",
-    isPlaceholder: true,
+    src: "/team/varsha-a.jpeg",
+    alt: "Portrait of Varsha A., Co-Founder & Creative Designer",
+    isPlaceholder: false,
+  },
+  "nikhil-kp": {
+    src: "/team/nikhil-kp.jpeg",
+    alt: "Portrait of Nikhil K P, Co-Founder & Full-Stack Developer",
+    isPlaceholder: false,
   },
 };
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, ImageIcon, Layers3, MousePointerClick } from "lucide-react";
-import { emptyPortfolio, projectCardFields, projects } from "@/data/work";
+import { ArrowUpRight, MousePointerClick } from "lucide-react";
+import { emptyPortfolio, projects } from "@/data/work";
 import { ProjectCard } from "@/components/work/project-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
@@ -38,7 +38,7 @@ export function WorkSection() {
             ))}
           </ul>
         ) : (
-          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
+          <div className="mt-10">
             <Reveal>
               <div className="card relative overflow-hidden p-6 sm:p-9">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" />
@@ -59,7 +59,7 @@ export function WorkSection() {
                     {[
                       { label: "Real client projects", detail: "Published only with permission" },
                       { label: "Reusable case study format", detail: "Built and waiting" },
-                      { label: "Founder-led delivery", detail: "Two people, full accountability" },
+                      { label: "Founder-led delivery", detail: "Full accountability, no middle layers" },
                     ].map((item) => (
                       <li key={item.label} className="rounded-xl border border-white/8 bg-black/25 p-3.5">
                         <p className="text-xs font-semibold text-slate-200">{item.label}</p>
@@ -78,38 +78,6 @@ export function WorkSection() {
                 </div>
               </div>
             </Reveal>
-
-            <div>
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                Each future card supports
-              </p>
-              <ul className="mt-4 space-y-2">
-                {projectCardFields.map((field, index) => (
-                  <li
-                    key={field}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-xs text-slate-400"
-                  >
-                    <span className="flex items-center gap-2">
-                      {index === 4 ? (
-                        <ImageIcon className="h-3.5 w-3.5 text-brand-400/70" aria-hidden="true" />
-                      ) : (
-                        <Layers3 className="h-3.5 w-3.5 text-brand-400/70" aria-hidden="true" />
-                      )}
-                      {field}
-                    </span>
-                    <span className="font-mono text-[0.6rem] text-slate-600">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[0.68rem] leading-relaxed text-slate-600">
-                The card component and data model are already implemented in{" "}
-                <code className="rounded bg-white/5 px-1 py-0.5 text-slate-400">src/data/work.ts</code>{" "}
-                and <code className="rounded bg-white/5 px-1 py-0.5 text-slate-400">ProjectCard</code>,
-                so real work can be published without a redesign.
-              </p>
-            </div>
           </div>
         )}
       </div>

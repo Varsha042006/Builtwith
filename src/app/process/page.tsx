@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarCheck, FileText, MessagesSquare, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { ProcessCircle } from "@/components/sections/process-circle";
-import { WhyChoose } from "@/components/sections/why-choose";
 import { PricingBand } from "@/components/sections/pricing-band";
 import { CtaBand } from "@/components/sections/cta-band";
 import { StartProjectButton } from "@/components/ui/start-project-button";
@@ -86,7 +85,6 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <WhyChoose />
       <PricingBand />
       <CtaBand
         title="Ready to begin stage one?"

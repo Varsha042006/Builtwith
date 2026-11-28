@@ -4,8 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { ServicesGrid } from "@/components/sections/services-grid";
 import { PricingBand } from "@/components/sections/pricing-band";
-import { ProcessCircle } from "@/components/sections/process-circle";
-import { Faq } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
 import { StartProjectButton } from "@/components/ui/start-project-button";
 
@@ -49,8 +47,6 @@ export default function ServicesPage() {
 
       <ServicesGrid />
       <PricingBand />
-      <ProcessCircle />
-      <Faq />
       <CtaBand
         title="Not sure which service fits?"
         description="Describe the problem instead of the service. We will tell you what would actually help — including when the answer is not a new website."

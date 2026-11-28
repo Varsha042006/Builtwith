@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, ShieldQuestion } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { WorkSection } from "@/components/sections/work-empty";
 import { CtaBand } from "@/components/sections/cta-band";
 import { StartProjectButton } from "@/components/ui/start-project-button";
-import { workPrinciples } from "@/data/process";
-import { projectCardFields } from "@/data/work";
 
 export const metadata: Metadata = {
   title: "Our Work",
@@ -41,54 +39,6 @@ export default function WorkPage() {
       </PageHero>
 
       <WorkSection />
-
-      <section className="shell pb-12">
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="card p-6 sm:p-8">
-            <p className="eyebrow">
-              <BadgeCheck className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-              Publishing policy
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-white">
-              How work will appear here
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-400">
-              {workPrinciples.map((principle) => (
-                <li key={principle} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-400" aria-hidden="true" />
-                  {principle}
-                </li>
-              ))}
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-400" aria-hidden="true" />
-                Academic and personal projects are kept separate from BUILTWITH client work.
-              </li>
-            </ul>
-          </div>
-
-          <div className="card p-6 sm:p-8">
-            <p className="eyebrow">
-              <ShieldQuestion className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-              Case study structure
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-white">What each project will show</h2>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {[...projectCardFields, "Outcome agreed with the client"].map((field) => (
-                <li
-                  key={field}
-                  className="rounded-lg border border-white/8 bg-black/25 px-3 py-2 text-[0.75rem] text-slate-300"
-                >
-                  {field}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[0.7rem] leading-relaxed text-slate-500">
-              Structure is defined in <code className="rounded bg-white/5 px-1 py-0.5 text-slate-400">src/data/work.ts</code>.
-              Adding a real project is a data change, not a redesign.
-            </p>
-          </div>
-        </div>
-      </section>
 
       <CtaBand
         title="Would you like your project to be the first?"
