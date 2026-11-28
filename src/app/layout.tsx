@@ -144,7 +144,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="en" className={`${sora.variable} ${manrope.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sora.variable} ${manrope.variable}`}>
       <body className="min-h-dvh bg-ink-950 antialiased">
         <LandingGlassShader />
         <a

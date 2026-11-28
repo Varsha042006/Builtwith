@@ -177,9 +177,9 @@ export function LandingGlassShader() {
     gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
     gl.clearColor(0, 0, 0, 0);
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1);
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, 1);
       const width = Math.max(1, Math.floor(window.innerWidth * dpr));
       const height = Math.max(1, Math.floor(window.innerHeight * dpr));
       if (canvas.width !== width || canvas.height !== height) {
@@ -217,6 +217,11 @@ export function LandingGlassShader() {
     const startTime = performance.now();
 
     const renderFrame = (now: number) => {
+      if (document.hidden && !reduceMotion) {
+        rafId = 0;
+        return;
+      }
+
       const elapsed = reduceMotion ? 2.4 : (now - startTime) * 0.001;
       smoothMouseX += (targetMouseX - smoothMouseX) * 0.08;
       smoothMouseY += (targetMouseY - smoothMouseY) * 0.08;
@@ -234,10 +239,18 @@ export function LandingGlassShader() {
       }
     };
 
+    const handleVisibilityChange = () => {
+      if (!document.hidden && !reduceMotion && rafId === 0) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     renderFrame(performance.now());
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handlePointerLeave);

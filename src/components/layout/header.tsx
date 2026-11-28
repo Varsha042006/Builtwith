@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link, { useLinkStatus } from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import { siteConfig, whatsappGreeting } from "@/config/site";
@@ -10,8 +10,21 @@ import { Logo } from "@/components/brand/logo";
 import { StartProjectButton } from "@/components/ui/start-project-button";
 import { whatsappHref } from "@/lib/site";
 
+function NavPendingBar() {
+  const { pending } = useLinkStatus();
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-brand-200 transition-opacity duration-150 ${
+        pending ? "animate-pulse opacity-90 delay-100" : "opacity-0"
+      }`}
+    />
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -25,8 +38,13 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+    const timer = window.setTimeout(() => {
+      for (const item of siteConfig.nav) {
+        router.prefetch(item.href);
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [router]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -47,9 +65,9 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || menuOpen
-          ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-ink-950/80 backdrop-blur-lg"
           : "border-b border-transparent bg-gradient-to-b from-black/45 to-transparent"
       }`}
     >
@@ -63,6 +81,9 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
+                onMouseEnter={() => router.prefetch(item.href)}
+                onFocus={() => router.prefetch(item.href)}
                 aria-current={active ? "page" : undefined}
                 className={`group relative rounded-full px-3.5 py-2 text-[0.8rem] font-medium tracking-wide transition ${
                   active ? "text-white" : "text-slate-300 hover:text-white"
@@ -70,11 +91,12 @@ export function Header() {
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-gradient-to-r from-brand-300 to-brand-500 transition-transform duration-300 ${
+                  className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-gradient-to-r from-brand-300 to-brand-500 transition-transform duration-200 ${
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                   aria-hidden="true"
                 />
+                <NavPendingBar />
               </Link>
             );
           })}
@@ -104,20 +126,22 @@ export function Header() {
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/8 bg-ink-950/97 lg:hidden"
+            transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-white/8 bg-ink-950/95 backdrop-blur-lg lg:hidden"
           >
             <div className="shell max-h-[calc(100dvh-4.5rem)] overflow-y-auto py-5">
               <nav aria-label="Mobile" className="flex flex-col">
                 {siteConfig.nav.map((item, index) => (
                   <motion.div
                     key={item.href}
-                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.04 * index, duration: 0.3 }}
+                    transition={{ delay: 0.025 * index, duration: 0.18 }}
                   >
                     <Link
                       href={item.href}
+                      prefetch={true}
+                      onClick={() => setMenuOpen(false)}
                       className={`flex items-center justify-between border-b border-white/5 py-3.5 font-display text-lg ${
                         isActive(item.href) ? "text-brand-200" : "text-slate-200"
                       }`}
