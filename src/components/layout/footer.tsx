@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/social-icons";
 import { Logo } from "@/components/brand/logo";
+import { FooterWordmark } from "@/components/layout/footer-wordmark";
 import { siteConfig } from "@/config/site";
 import { founders } from "@/config/founders";
 import { services } from "@/data/services";
@@ -19,7 +20,7 @@ export function Footer() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/40 to-transparent" />
       <div className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/10 blur-[100px]" />
 
-      <div className="shell relative py-14">
+      <div className="shell relative pb-10 pt-14">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo />
@@ -179,6 +180,8 @@ export function Footer() {
           </p>
         </div>
       </div>
+
+      <FooterWordmark />
     </footer>
   );
 }
