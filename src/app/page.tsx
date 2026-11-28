@@ -10,6 +10,7 @@ import { PricingBand } from "@/components/sections/pricing-band";
 import { Faq } from "@/components/sections/faq";
 import { ContactSection } from "@/components/sections/contact-section";
 import { CtaBand } from "@/components/sections/cta-band";
+import { LandingGlassShader } from "@/components/ui/landing-glass-shader";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <LandingGlassShader />
       <Hero />
       <AboutPreview />
       <Founders />
