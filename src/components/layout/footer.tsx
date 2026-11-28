@@ -16,7 +16,7 @@ const businessSocials = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-8 overflow-hidden border-t border-white/10 bg-ink-950/75 backdrop-blur-xl">
+    <footer className="relative mt-8 overflow-hidden border-t border-white/12 bg-ink-950/55 backdrop-blur-xl">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/40 to-transparent" />
       <div className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/10 blur-[100px]" />
 

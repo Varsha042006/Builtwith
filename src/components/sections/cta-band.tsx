@@ -22,8 +22,8 @@ export function CtaBand({
     <section aria-labelledby="cta-heading" className="relative py-10 sm:py-16">
       <div className="shell">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl sm:p-12">
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,rgba(255,255,255,0.08)_0%,rgba(20,184,166,0.1)_38%,rgba(7,13,14,0.46)_100%)]" aria-hidden="true" />
+          <div className="relative overflow-hidden rounded-3xl border border-white/18 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-lg sm:p-12">
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,rgba(255,255,255,0.075)_0%,rgba(20,184,166,0.07)_38%,rgba(7,13,14,0.24)_100%)]" aria-hidden="true" />
             <div className="bg-grid absolute inset-0 -z-10 opacity-[0.14]" aria-hidden="true" />
             <div className="pointer-events-none absolute -bottom-24 right-0 -z-10 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl" aria-hidden="true" />
 

@@ -295,10 +295,10 @@ export function Founders() {
                   onClickCapture={handleClickCapture}
                   onClick={!isActive ? () => selectIndex(index) : undefined}
                   aria-hidden={!isActive}
-                  className={`group relative col-start-1 row-start-1 flex w-[min(78vw,20.5rem)] select-none flex-col overflow-hidden rounded-[1.85rem] border backdrop-blur-2xl sm:w-[22.5rem] lg:w-[24rem] ${
+                  className={`group relative col-start-1 row-start-1 flex w-[min(78vw,20.5rem)] select-none flex-col overflow-hidden rounded-[1.85rem] border backdrop-blur-xl sm:w-[22.5rem] lg:w-[24rem] ${
                     isActive
-                      ? "cursor-grab border-brand-300/45 bg-[linear-gradient(155deg,rgba(255,255,255,0.12)_0%,rgba(20,184,166,0.08)_38%,rgba(7,13,14,0.72)_100%)] shadow-[0_30px_90px_-24px_rgba(0,0,0,0.92),0_0_55px_-18px_rgba(45,212,191,0.34),inset_0_1px_0_rgba(255,255,255,0.28)] active:cursor-grabbing"
-                      : "cursor-pointer border-white/15 bg-[linear-gradient(155deg,rgba(255,255,255,0.08)_0%,rgba(12,20,21,0.72)_100%)] shadow-[0_24px_65px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.18)]"
+                      ? "cursor-grab border-brand-300/45 bg-[linear-gradient(155deg,rgba(255,255,255,0.10)_0%,rgba(20,184,166,0.06)_38%,rgba(7,13,14,0.42)_100%)] shadow-[0_30px_90px_-24px_rgba(0,0,0,0.85),0_0_55px_-18px_rgba(45,212,191,0.34),inset_0_1px_0_rgba(255,255,255,0.32)] active:cursor-grabbing"
+                      : "cursor-pointer border-white/18 bg-[linear-gradient(155deg,rgba(255,255,255,0.07)_0%,rgba(12,20,21,0.42)_100%)] shadow-[0_24px_65px_-28px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.2)]"
                   }`}
                 >
                   {/* Specular Frosted Glass Edge & Reflection Sheen */}
