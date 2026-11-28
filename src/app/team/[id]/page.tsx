@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { founders, getFounder } from "@/config/founders";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/social-icons";
+import { GlassHoverCard } from "@/components/ui/glass-hover-card";
 import { mailtoHref, telHref } from "@/lib/site";
 
 type Props = {
@@ -67,7 +68,7 @@ export default async function TeamMemberPage({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Full Portrait */}
           <div className="lg:col-span-5">
-            <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] via-ink-900/80 to-ink-950 p-3 shadow-2xl">
+            <GlassHoverCard tiltStrength={2} liftY={-4} className="group rounded-3xl p-3 shadow-2xl">
               {/* Top sheen */}
               <div
                 aria-hidden="true"
@@ -139,7 +140,7 @@ export default async function TeamMemberPage({ params }: Props) {
                   )}
                 </div>
               </div>
-            </div>
+            </GlassHoverCard>
           </div>
 
           {/* Right Column: Bio, Skills, and Direct Reach */}
@@ -161,12 +162,14 @@ export default async function TeamMemberPage({ params }: Props) {
             </div>
 
             {/* Biography */}
-            <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-6 sm:p-8">
-              <h2 className="font-display text-lg font-semibold text-white">About {founder.name}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                {founder.bio}
-              </p>
-            </div>
+            <GlassHoverCard tiltStrength={1.8} liftY={-4} className="rounded-2xl p-6 sm:p-8">
+              <div className="relative z-10">
+                <h2 className="font-display text-lg font-semibold text-white">About {founder.name}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  {founder.bio}
+                </p>
+              </div>
+            </GlassHoverCard>
 
             {/* Skills & Capabilities */}
             <div>
@@ -186,50 +189,52 @@ export default async function TeamMemberPage({ params }: Props) {
             </div>
 
             {/* Direct Contact Card */}
-            <div className="rounded-2xl border border-brand-400/20 bg-gradient-to-br from-brand-950/40 via-ink-900/60 to-ink-950 p-6 sm:p-8 shadow-xl">
-              <h2 className="font-display text-xl font-bold text-white">Get in touch directly</h2>
-              <p className="mt-1 text-xs text-slate-400">
-                Reach out to discuss technical architecture, project scope or collaborate.
-              </p>
+            <GlassHoverCard tiltStrength={1.8} liftY={-4} className="rounded-2xl p-6 sm:p-8">
+              <div className="relative z-10">
+                <h2 className="font-display text-xl font-bold text-white">Get in touch directly</h2>
+                <p className="mt-1 text-xs text-slate-400">
+                  Reach out to discuss technical architecture, project scope or collaborate.
+                </p>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <a
-                  href={telHref(founder.phoneHref)}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-slate-200 transition hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-white"
-                >
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-500/20 text-brand-300">
-                    <Phone className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[0.68rem] uppercase tracking-wider text-slate-400">Phone</p>
-                    <p className="truncate text-sm font-semibold">{founder.phone}</p>
-                  </div>
-                </a>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <a
+                    href={telHref(founder.phoneHref)}
+                    className="flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] p-4 text-slate-200 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-brand-400/50 hover:bg-brand-500/15 hover:text-white"
+                  >
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-500/20 text-brand-300">
+                      <Phone className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[0.68rem] uppercase tracking-wider text-slate-400">Phone</p>
+                      <p className="truncate text-sm font-semibold">{founder.phone}</p>
+                    </div>
+                  </a>
 
-                <a
-                  href={mailtoHref(founder.email, `Inquiry for ${founder.name} — BUILTWITH`)}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-slate-200 transition hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-white"
-                >
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-500/20 text-brand-300">
-                    <Mail className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[0.68rem] uppercase tracking-wider text-slate-400">Email</p>
-                    <p className="truncate text-sm font-semibold">{founder.email}</p>
-                  </div>
-                </a>
+                  <a
+                    href={mailtoHref(founder.email, `Inquiry for ${founder.name} — BUILTWITH`)}
+                    className="flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] p-4 text-slate-200 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-brand-400/50 hover:bg-brand-500/15 hover:text-white"
+                  >
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-500/20 text-brand-300">
+                      <Mail className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[0.68rem] uppercase tracking-wider text-slate-400">Email</p>
+                      <p className="truncate text-sm font-semibold">{founder.email}</p>
+                    </div>
+                  </a>
+                </div>
+
+                <div className="mt-5 border-t border-white/8 pt-4">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300 transition hover:text-brand-200"
+                  >
+                    Full project enquiry form
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
-
-              <div className="mt-5 border-t border-white/8 pt-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300 transition hover:text-brand-200"
-                >
-                  Full project enquiry form
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
+            </GlassHoverCard>
           </div>
         </div>
 
@@ -246,7 +251,7 @@ export default async function TeamMemberPage({ params }: Props) {
                 <Link
                   key={other.id}
                   href={`/team/${other.id}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-white/8 bg-white/[0.02] p-4 transition duration-300 hover:border-brand-400/30 hover:bg-white/[0.04]"
+                  className="card card-lift group flex items-center gap-4 p-4"
                 >
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-ink-900">
                     {other.photo.src ? (

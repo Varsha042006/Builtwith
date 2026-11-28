@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { BrandIntro } from "@/components/intro/brand-intro";
+import { LandingGlassShader } from "@/components/ui/landing-glass-shader";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/site";
 
@@ -145,6 +146,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${sora.variable} ${manrope.variable}`}>
       <body className="min-h-dvh bg-ink-950 antialiased">
+        <LandingGlassShader />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-brand-400 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink-950"

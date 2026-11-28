@@ -3,7 +3,7 @@ export default function Loading() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[70svh] flex-col items-center justify-center gap-5 bg-ink-950 px-6 pt-24"
+      className="flex min-h-[70svh] flex-col items-center justify-center gap-5 bg-transparent px-6 pt-24"
     >
       <div className="relative grid h-16 w-16 place-items-center">
         <span className="absolute inset-0 animate-spin-slow rounded-full border border-brand-400/25" aria-hidden="true" />

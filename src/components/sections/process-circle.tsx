@@ -7,6 +7,7 @@ import { Check, Clock, Users } from "lucide-react";
 import { processStages } from "@/data/process";
 import { logo } from "@/config/assets";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { GlassHoverCard } from "@/components/ui/glass-hover-card";
 
 const RADIUS = 41;
 
@@ -176,7 +177,7 @@ export function ProcessCircle() {
               ))}
             </div>
 
-            <div id="process-detail" className="card relative overflow-hidden p-6 sm:p-7">
+            <GlassHoverCard id="process-detail" tiltStrength={2} liftY={-4} className="p-6 sm:p-7">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent" aria-hidden="true" />
               <AnimatePresence mode="wait">
                 <motion.div
@@ -185,6 +186,7 @@ export function ProcessCircle() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                   transition={{ duration: reduceMotion ? 0.15 : 0.32 }}
+                  className="relative z-10"
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <p className="eyebrow">Stage {stage.index}</p>
@@ -222,7 +224,7 @@ export function ProcessCircle() {
                   </div>
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </GlassHoverCard>
 
             <p className="mt-4 text-[0.7rem] leading-relaxed text-slate-500">
               Hover a stage for a quick summary, or select it to expand the detail. The loop

@@ -8,13 +8,17 @@ import {
   useSyncExternalStore,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
   useInView,
+  useMotionTemplate,
+  useMotionValue,
   useReducedMotion,
+  useSpring,
   type PanInfo,
 } from "framer-motion";
 import {
@@ -78,6 +82,7 @@ export function Founders() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [activeHovered, setActiveHovered] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
@@ -85,6 +90,13 @@ export function Founders() {
   const isInView = useInView(stageRef, { once: true, amount: 0.12 });
   const shouldReduceMotion = useReducedMotion();
   const tier = useSyncExternalStore(subscribeMedia, getViewportTier, getServerViewportTier);
+
+  const cardMouseX = useMotionValue(180);
+  const cardMouseY = useMotionValue(220);
+  const smoothCardX = useSpring(cardMouseX, { stiffness: 260, damping: 28, mass: 0.35 });
+  const smoothCardY = useSpring(cardMouseY, { stiffness: 260, damping: 28, mass: 0.35 });
+  const activeCardSpotlight = useMotionTemplate`radial-gradient(360px circle at ${smoothCardX}px ${smoothCardY}px, rgba(94, 234, 212, 0.15), rgba(255, 255, 255, 0.05) 38%, transparent 72%)`;
+  const activeCardBorderGlow = useMotionTemplate`radial-gradient(250px circle at ${smoothCardX}px ${smoothCardY}px, rgba(165, 243, 252, 0.72), rgba(45, 212, 191, 0.28) 45%, transparent 75%)`;
 
   const total = founders.length;
   const activeFounder = founders[activeIndex];
@@ -96,6 +108,7 @@ export function Founders() {
       const wrapped = ((nextIndex % total) + total) % total;
       setDirection(dir);
       setHasInteracted(true);
+      setActiveHovered(false);
       setActiveIndex(wrapped);
     },
     [total],
@@ -147,6 +160,13 @@ export function Founders() {
       event.preventDefault();
       event.stopPropagation();
     }
+  };
+
+  const handleActivePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
+    if (shouldReduceMotion || event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    cardMouseX.set(event.clientX - rect.left);
+    cardMouseY.set(event.clientY - rect.top);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -289,7 +309,27 @@ export function Founders() {
                   dragElastic={0.35}
                   dragDirectionLock
                   whileDrag={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                  whileHover={!isActive && !shouldReduceMotion ? { opacity: 0.85, y: 8 } : undefined}
+                  whileHover={
+                    shouldReduceMotion
+                      ? undefined
+                      : isActive
+                        ? { y: -6, scale: 1.015, transition: { duration: 0.35, ease } }
+                        : {
+                            opacity: 0.92,
+                            y: 4,
+                            scale: deckOffsets.scale + 0.035,
+                            rotate: diff * (deckOffsets.rotateZ * 0.55),
+                            transition: { duration: 0.35, ease },
+                          }
+                  }
+                  onPointerEnter={isActive ? (e) => {
+                    if (e.pointerType !== "touch") {
+                      setActiveHovered(true);
+                      handleActivePointerMove(e);
+                    }
+                  } : undefined}
+                  onPointerMove={isActive ? handleActivePointerMove : undefined}
+                  onPointerLeave={isActive ? () => setActiveHovered(false) : undefined}
                   onDragStart={handleDragStart}
                   onDragEnd={handleDragEnd}
                   onClickCapture={handleClickCapture}
@@ -301,6 +341,31 @@ export function Founders() {
                       : "cursor-pointer border-white/18 bg-[linear-gradient(155deg,rgba(255,255,255,0.07)_0%,rgba(12,20,21,0.42)_100%)] shadow-[0_24px_65px_-28px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.2)]"
                   }`}
                 >
+                  {/* Cursor-tracked glass spotlight & perimeter border glow on active card */}
+                  {isActive && !shouldReduceMotion && (
+                    <>
+                      <motion.div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-0 rounded-[inherit]"
+                        style={{ background: activeCardSpotlight }}
+                        animate={{ opacity: activeHovered ? 1 : 0 }}
+                        transition={{ duration: 0.25 }}
+                      />
+                      <motion.div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] p-px"
+                        style={{
+                          background: activeCardBorderGlow,
+                          WebkitMask:
+                            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                          WebkitMaskComposite: "xor",
+                          maskComposite: "exclude",
+                        }}
+                        animate={{ opacity: activeHovered ? 1 : 0 }}
+                        transition={{ duration: 0.25 }}
+                      />
+                    </>
+                  )}
                   {/* Specular Frosted Glass Edge & Reflection Sheen */}
                   <div
                     aria-hidden="true"

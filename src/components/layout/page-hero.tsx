@@ -14,9 +14,8 @@ type Props = {
 
 export function PageHero({ eyebrow, title, description, children, backHref, backLabel, meta }: Props) {
   return (
-    <section className="relative overflow-hidden pb-12 pt-32 sm:pb-16 sm:pt-40">
-      <div className="bg-radial-teal pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-[0.14] [mask-image:radial-gradient(70%_70%_at_30%_20%,black,transparent)]" aria-hidden="true" />
+    <section className="relative overflow-hidden bg-transparent pb-12 pt-32 sm:pb-16 sm:pt-40">
+      <div className="bg-radial-teal pointer-events-none absolute inset-0 -z-10 opacity-45" aria-hidden="true" />
       <div className="shell relative">
         {backHref && (
           <Link

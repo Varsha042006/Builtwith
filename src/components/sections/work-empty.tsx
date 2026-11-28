@@ -4,6 +4,7 @@ import { emptyPortfolio, projects } from "@/data/work";
 import { ProjectCard } from "@/components/work/project-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
+import { GlassHoverCard } from "@/components/ui/glass-hover-card";
 import { StartProjectButton } from "@/components/ui/start-project-button";
 
 export function WorkSection() {
@@ -40,10 +41,10 @@ export function WorkSection() {
         ) : (
           <div className="mt-10">
             <Reveal>
-              <div className="card relative overflow-hidden p-6 sm:p-9">
+              <GlassHoverCard tiltStrength={1.8} liftY={-4} className="group p-6 sm:p-9">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" />
-                <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand-500/12 blur-3xl" aria-hidden="true" />
-                <div className="relative">
+                <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand-500/12 blur-3xl transition-transform duration-700 group-hover:scale-125" aria-hidden="true" />
+                <div className="relative z-10">
                   <p className="inline-flex items-center gap-2 rounded-full border border-brand-300/25 bg-brand-500/[0.07] px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-brand-200">
                     <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" />
                     Open for our first collaborations
@@ -61,7 +62,10 @@ export function WorkSection() {
                       { label: "Reusable case study format", detail: "Built and waiting" },
                       { label: "Founder-led delivery", detail: "Full accountability, no middle layers" },
                     ].map((item) => (
-                      <li key={item.label} className="rounded-xl border border-white/8 bg-black/25 p-3.5">
+                      <li
+                        key={item.label}
+                        className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand-300/40 hover:bg-white/[0.06] hover:shadow-[0_12px_30px_-14px_rgba(45,212,191,0.35)]"
+                      >
                         <p className="text-xs font-semibold text-slate-200">{item.label}</p>
                         <p className="mt-1 text-[0.68rem] leading-relaxed text-slate-500">{item.detail}</p>
                       </li>
@@ -76,7 +80,7 @@ export function WorkSection() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </GlassHoverCard>
             </Reveal>
           </div>
         )}

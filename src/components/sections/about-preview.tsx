@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Compass, MessagesSquare, Wrench } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
+import { GlassHoverCard } from "@/components/ui/glass-hover-card";
 
 const principles = [
   {
@@ -54,15 +55,19 @@ export function AboutPreview() {
             <ul className="space-y-4">
               {principles.map(({ icon: Icon, title, text }, index) => (
                 <Reveal as="li" key={title} delay={index * 0.08}>
-                  <div className="card card-lift group flex gap-4 p-5 sm:p-6">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-brand-400/20 bg-brand-500/10 text-brand-200 transition group-hover:border-brand-300/50">
+                  <GlassHoverCard className="group flex gap-4 p-5 sm:p-6">
+                    <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-brand-400/20 bg-brand-500/10 text-brand-200 transition duration-500 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:-rotate-3 group-hover:border-brand-300/60 group-hover:bg-brand-400/20 group-hover:text-brand-100 group-hover:shadow-[0_0_24px_rgba(45,212,191,0.35)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-white">{title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{text}</p>
+                    <div className="relative z-10">
+                      <h3 className="font-display text-base font-semibold text-white transition-colors duration-300 group-hover:text-brand-100">
+                        {title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-400 transition-colors duration-300 group-hover:text-slate-300">
+                        {text}
+                      </p>
                     </div>
-                  </div>
+                  </GlassHoverCard>
                 </Reveal>
               ))}
             </ul>

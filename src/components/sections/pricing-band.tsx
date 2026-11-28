@@ -2,15 +2,20 @@ import Link from "next/link";
 import { ArrowUpRight, Calculator } from "lucide-react";
 import { StartProjectButton } from "@/components/ui/start-project-button";
 import { Reveal } from "@/components/ui/reveal";
+import { GlassHoverCard } from "@/components/ui/glass-hover-card";
 
 export function PricingBand() {
   return (
     <section aria-labelledby="pricing-heading" className="relative py-10 sm:py-14">
       <div className="shell">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/18 bg-[linear-gradient(135deg,rgba(255,255,255,0.075)_0%,rgba(20,184,166,0.05)_44%,rgba(7,13,14,0.24)_100%)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-lg sm:p-9">
-            <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-500/15 blur-3xl" aria-hidden="true" />
-            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <GlassHoverCard
+            tiltStrength={1.6}
+            liftY={-4}
+            className="group rounded-3xl border-white/18 bg-[linear-gradient(135deg,rgba(255,255,255,0.075)_0%,rgba(20,184,166,0.05)_44%,rgba(7,13,14,0.24)_100%)] p-6 sm:p-9"
+          >
+            <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-500/15 blur-3xl transition-transform duration-700 group-hover:scale-125" aria-hidden="true" />
+            <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
                 <p className="eyebrow">
                   <Calculator className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
@@ -33,7 +38,7 @@ export function PricingBand() {
                 </Link>
               </div>
             </div>
-          </div>
+          </GlassHoverCard>
         </Reveal>
       </div>
     </section>

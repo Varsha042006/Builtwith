@@ -8,6 +8,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { StartProjectButton } from "@/components/ui/start-project-button";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Reveal } from "@/components/ui/reveal";
+import { GlassHoverCard } from "@/components/ui/glass-hover-card";
 import { absoluteUrl } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -213,11 +214,15 @@ export default async function ServiceDetailPage({ params }: Params) {
               </p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-3">
                 {service.useCases.map((useCase) => (
-                  <li key={useCase.title} className="card p-4">
-                    <h3 className="font-display text-sm font-semibold text-white">{useCase.title}</h3>
-                    <p className="mt-1.5 text-[0.78rem] leading-relaxed text-slate-400">
-                      {useCase.description}
-                    </p>
+                  <li key={useCase.title}>
+                    <GlassHoverCard className="group h-full p-4">
+                      <h3 className="relative z-10 font-display text-sm font-semibold text-white transition-colors duration-300 group-hover:text-brand-100">
+                        {useCase.title}
+                      </h3>
+                      <p className="relative z-10 mt-1.5 text-[0.78rem] leading-relaxed text-slate-400 transition-colors duration-300 group-hover:text-slate-300">
+                        {useCase.description}
+                      </p>
+                    </GlassHoverCard>
                   </li>
                 ))}
               </ul>
@@ -246,7 +251,7 @@ export default async function ServiceDetailPage({ params }: Params) {
 
           <aside className="lg:col-span-4">
             <div className="sticky top-28 space-y-4">
-              <div className="card p-5">
+              <GlassHoverCard tiltStrength={2} liftY={-4} className="p-5">
                 <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-brand-300">
                   At a glance
                 </p>
@@ -269,7 +274,7 @@ export default async function ServiceDetailPage({ params }: Params) {
                 <StartProjectButton className="mt-4 w-full" service={service.title} size="sm">
                   Enquire about this
                 </StartProjectButton>
-              </div>
+              </GlassHoverCard>
 
               <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
                 <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-slate-400">

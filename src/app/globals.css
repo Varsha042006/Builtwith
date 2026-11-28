@@ -294,17 +294,66 @@
       var(--shadow-card);
     transition:
       transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.45s ease,
-      box-shadow 0.45s ease;
+      border-color 0.4s ease,
+      box-shadow 0.45s ease,
+      background 0.45s ease;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: rgb(94 234 212 / 0.32);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 28px 80px -36px rgb(20 184 166 / 0.32),
+      var(--shadow-card);
+  }
+
+  .card-lift::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    left: -60%;
+    width: 50%;
+    transform: skewX(-18deg) translateX(-120%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.11), transparent);
+    pointer-events: none;
+    z-index: 20;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-lift::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(153 246 228 / 0.8), transparent);
+    opacity: 0;
+    transform: scaleX(0.3);
+    pointer-events: none;
+    z-index: 20;
+    transition:
+      opacity 0.38s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .card-lift:hover {
-    transform: translateY(-6px);
-    border-color: rgb(94 234 212 / 0.45);
+    transform: translate3d(0, -7px, 0) scale(1.012);
+    border-color: rgb(94 234 212 / 0.48);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.28),
-      0 0 0 1px rgb(45 212 191 / 0.2),
-      0 40px 90px -50px rgb(20 184 166 / 0.55);
+      inset 0 1px 0 rgb(255 255 255 / 0.32),
+      0 0 0 1px rgb(45 212 191 / 0.24),
+      0 36px 90px -42px rgb(20 184 166 / 0.65);
+  }
+
+  .card-lift:hover::before {
+    transform: skewX(-18deg) translateX(460%);
+  }
+
+  .card-lift:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
   }
 
   .bg-grid {
