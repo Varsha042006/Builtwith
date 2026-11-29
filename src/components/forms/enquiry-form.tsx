@@ -3,12 +3,12 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Loader2, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Loader2, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { services } from "@/data/services";
 import { siteConfig, whatsappGreeting } from "@/config/site";
 import { founders } from "@/config/founders";
 import { enquirySchema, type EnquiryApiResult } from "@/lib/enquiry-schema";
-import { whatsappHref } from "@/lib/site";
+import { mailtoHref, whatsappHref } from "@/lib/site";
 
 type Values = {
   fullName: string;
@@ -32,7 +32,7 @@ const initialValues: Values = {
   company: "",
   service: "",
   description: "",
-  budget: "",
+  budget: "Not decided yet",
   timeline: "",
   consent: false,
   website: "",
@@ -53,8 +53,9 @@ export function EnquiryForm({ presetService = "", sourcePage = "", onDone }: Pro
   const [formMessage, setFormMessage] = useState("");
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
-  const businessWhatsApp = whatsappHref(siteConfig.business.whatsappNumber, whatsappGreeting);
-  const founderWhatsApp = whatsappHref(founders[0].phoneHref, whatsappGreeting);
+  const targetWhatsApp = siteConfig.business.whatsappNumber ?? "919964148474";
+  const businessWhatsApp = whatsappHref(targetWhatsApp, whatsappGreeting);
+  const founderWhatsApp = whatsappHref(targetWhatsApp, whatsappGreeting);
 
   function update<K extends keyof Values>(key: K, value: Values[K]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -160,39 +161,49 @@ export function EnquiryForm({ presetService = "", sourcePage = "", onDone }: Pro
           </div>
           <div>
             <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-500">
-              Notification
+              Destination
             </dt>
             <dd className="mt-1 text-slate-300">
               {emailDelivered
-                ? "Sent to the BUILTWITH inbox."
-                : "Saved securely. Email notification is still being configured."}
+                ? "Delivered directly to builtwith2026@gmail.com."
+                : "Ready for builtwith2026@gmail.com."}
             </dd>
           </div>
         </dl>
 
         {!emailDelivered && (
-          <p className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 text-xs leading-relaxed text-amber-100/90">
-            <strong className="font-semibold">Heads up:</strong> our automatic email notification
-            channel is not configured on this deployment yet, so this enquiry has been stored but
-            not emailed. For an immediate response, message or email a founder using the buttons
-            below — your reference helps us find your details.
+          <p className="mt-4 rounded-xl border border-brand-400/25 bg-brand-500/[0.08] p-3.5 text-xs leading-relaxed text-slate-200">
+            Click below to send your enquiry directly to <strong className="font-semibold text-brand-200">builtwith2026@gmail.com</strong> in Gmail with your project scope pre-filled.
           </p>
         )}
 
         <div className="mt-5 flex flex-wrap gap-2.5">
-          {(businessWhatsApp || founderWhatsApp) && (
+          {result.fallbackGmailUrl && !emailDelivered && (
             <a
-              href={businessWhatsApp ?? founderWhatsApp ?? "#"}
+              href={result.fallbackGmailUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Continue on WhatsApp
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Open in Gmail to Send
             </a>
           )}
-          <a href={`mailto:${founders[0].email}?subject=BUILTWITH enquiry ${result.reference ?? ""}`} className="btn btn-ghost btn-sm">
-            Email a founder
+          <a
+            href={
+              whatsappHref(
+                targetWhatsApp,
+                result?.reference
+                  ? `Hello BUILTWITH! I submitted enquiry ${result.reference} and would like to discuss my project.`
+                  : whatsappGreeting,
+              ) ?? "#"
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn btn-sm ${emailDelivered ? "btn-primary" : "btn-ghost"}`}
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Continue on WhatsApp
           </a>
           {onDone && (
             <button type="button" onClick={onDone} className="btn btn-ghost btn-sm">
@@ -319,7 +330,6 @@ export function EnquiryForm({ presetService = "", sourcePage = "", onDone }: Pro
             onChange={(event) => update("budget", event.target.value)}
             disabled={submitting}
           >
-            <option value="">Select a range</option>
             {siteConfig.budgets.map((budget) => (
               <option key={budget} value={budget}>
                 {budget}

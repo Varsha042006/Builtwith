@@ -544,6 +544,8 @@ export function Founders() {
 
                         <a
                           href={mailtoHref(founder.email, `Hello ${founder.name} — BUILTWITH`)}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           draggable={false}
                           tabIndex={isActive ? 0 : -1}
                           aria-label={`Email ${founder.name}`}

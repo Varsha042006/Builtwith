@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Phone, X } from "lucide-react";
 import { siteConfig, whatsappGreeting } from "@/config/site";
 import { founders } from "@/config/founders";
-import { whatsappHref } from "@/lib/site";
+import { mailtoHref, whatsappHref } from "@/lib/site";
 
 export function FloatingWhatsApp() {
   const [open, setOpen] = useState(false);
@@ -102,7 +102,12 @@ export function FloatingWhatsApp() {
                     );
                   })}
                 </ul>
-                <a href={`mailto:${founders[0].email}`} className="btn btn-ghost btn-sm mt-3 w-full">
+                <a
+                  href={mailtoHref(founders[0].email, "Hello BUILTWITH")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost btn-sm mt-3 w-full"
+                >
                   Email a founder instead
                 </a>
               </>

@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 /** Lightweight in-memory throttle. Replace with Upstash/KV for multi-region scale. */
 const recent = new Map<string, { count: number; first: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+const MAX_PER_WINDOW = 8;
 
 function rateLimited(ip: string) {
   const now = Date.now();
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          "You have sent several enquiries already. Please wait a little while, or email us directly.",
+          "You have sent several enquiries already. Please wait a little while, or email us directly at builtwith2026@gmail.com.",
       },
       { status: 429 },
     );
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     stored = false;
-    console.error("[enquiries] database insert failed", error);
+    console.error("[enquiries] database insert failed (e.g. database not connected):", error);
   }
 
   const emailResult = await sendEnquiryNotification({
@@ -128,24 +128,20 @@ export async function POST(request: Request) {
     console.error("[enquiries] could not update email status", error);
   }
 
-  if (!stored && emailResult.status !== "sent") {
-    return NextResponse.json(
-      {
-        ok: false,
-        message:
-          "We could not save your enquiry right now. Please try again, or contact a founder directly using the details on the contact page.",
-      },
-      { status: 500 },
-    );
-  }
+  // Pre-formatted direct Gmail compose link so the enquiry can always be delivered to builtwith2026@gmail.com
+  const fallbackSubject = `Project Enquiry (${reference}): ${data.fullName} — ${data.service}`;
+  const fallbackBody = `Hello BUILTWITH Team,\n\nI would like to discuss a project with BUILTWITH.\n\nProject Reference: ${reference}\nFull Name: ${data.fullName}\nEmail Address: ${data.email}\nPhone / WhatsApp: ${data.phone}\nCompany: ${data.company || "—"}\nService Needed: ${data.service}\nBudget Range: ${data.budget || "—"}\nExpected Timeline: ${data.timeline || "—"}\n\nProject Scope & Requirements:\n${data.description}\n\nBest regards,\n${data.fullName}`;
+
+  const fallbackGmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=builtwith2026@gmail.com&su=${encodeURIComponent(fallbackSubject)}&body=${encodeURIComponent(fallbackBody)}`;
 
   return NextResponse.json({
     ok: true,
     reference,
     emailStatus: emailResult.status,
+    fallbackGmailUrl,
     message:
       emailResult.status === "sent"
-        ? "Your enquiry has been delivered to the BUILTWITH team."
-        : "Your enquiry has been received by BUILTWITH.",
+        ? "Your enquiry has been delivered directly to builtwith2026@gmail.com."
+        : "Your enquiry details have been prepared for builtwith2026@gmail.com.",
   });
 }

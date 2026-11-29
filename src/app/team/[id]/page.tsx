@@ -212,6 +212,8 @@ export default async function TeamMemberPage({ params }: Props) {
 
                   <a
                     href={mailtoHref(founder.email, `Inquiry for ${founder.name} — BUILTWITH`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] p-4 text-slate-200 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-brand-400/50 hover:bg-brand-500/15 hover:text-white"
                   >
                     <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-500/20 text-brand-300">

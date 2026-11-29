@@ -49,4 +49,5 @@ export type EnquiryApiResult = {
   emailStatus?: "sent" | "not_configured" | "failed";
   message?: string;
   fieldErrors?: Partial<Record<EnquiryField, string>>;
+  fallbackGmailUrl?: string;
 };

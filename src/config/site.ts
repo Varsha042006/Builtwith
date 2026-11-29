@@ -27,9 +27,9 @@ export const siteConfig = {
   // PLACEHOLDER — official business channels, to be supplied by the founders.
   business: {
     /** Official BUILTWITH business email */
-    email: process.env.NEXT_PUBLIC_BUILTWITH_BUSINESS_EMAIL ?? "builtwith2006@gmail.com",
-    /** PLACEHOLDER — E.164 digits only, e.g. 919876543210. */
-    whatsappNumber: process.env.NEXT_PUBLIC_BUILTWITH_WHATSAPP_NUMBER ?? null,
+    email: process.env.NEXT_PUBLIC_BUILTWITH_BUSINESS_EMAIL ?? "builtwith2026@gmail.com",
+    /** Official BUILTWITH WhatsApp Business number */
+    whatsappNumber: process.env.NEXT_PUBLIC_BUILTWITH_WHATSAPP_NUMBER ?? "919964148474",
     instagram: process.env.NEXT_PUBLIC_BUILTWITH_INSTAGRAM_URL ?? null,
     linkedin: process.env.NEXT_PUBLIC_BUILTWITH_LINKEDIN_URL ?? null,
     github: process.env.NEXT_PUBLIC_BUILTWITH_GITHUB_URL ?? null,
