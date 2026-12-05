@@ -105,7 +105,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       {
         "@type": "ContactPoint",
         contactType: "customer service",
-        email: "builtwith2006@gmail.com",
+        email: "builtwith2026@gmail.com",
         areaServed: "Worldwide",
         availableLanguage: ["English"],
       },

@@ -61,7 +61,12 @@ export function ContactSection() {
                     <ul className="mt-4 space-y-3 text-sm">
                       {businessEmail && (
                         <li>
-                          <a href={mailtoHref(businessEmail)} className="group/item flex items-center gap-3">
+                          <a
+                            href={mailtoHref(businessEmail)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/item flex items-center gap-3"
+                          >
                             <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-500/10 text-brand-300 transition duration-300 group-hover/item:scale-110 group-hover/item:bg-brand-400/20 group-hover/item:text-brand-100">
                               <Mail className="h-4 w-4" aria-hidden="true" />
                             </span>
@@ -109,6 +114,8 @@ export function ContactSection() {
                           </a>
                           <a
                             href={mailtoHref(founder.email, "Hello BUILTWITH")}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-brand-200"
                           >
                             <Mail className="h-3 w-3" aria-hidden="true" /> {founder.email}

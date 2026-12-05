@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/social-icons";
 import { Logo } from "@/components/brand/logo";
 import { FooterWordmark } from "@/components/layout/footer-wordmark";
@@ -31,31 +31,24 @@ export function Footer() {
               {siteConfig.shortDescription} Based in India, working with clients internationally.
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              {businessSocials.map(({ label, href, Icon }) =>
-                href ? (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`BUILTWITH on ${label}`}
-                    className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-brand-300/50 hover:text-brand-200"
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span
-                    key={label}
-                    title={`Official BUILTWITH ${label} — coming soon`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-white/12 px-2.5 py-1.5 text-[0.65rem] text-slate-500"
-                  >
-                    <Icon className="h-3 w-3" aria-hidden="true" />
-                    {label} soon
-                  </span>
-                ),
-              )}
-            </div>
+            {businessSocials.some((s) => s.href) && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {businessSocials
+                  .filter(({ href }) => Boolean(href))
+                  .map(({ label, href, Icon }) => (
+                    <a
+                      key={label}
+                      href={href!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`BUILTWITH on ${label}`}
+                      className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-brand-300/50 hover:text-brand-200"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ))}
+              </div>
+            )}
           </div>
 
           <nav aria-label="Footer navigation" className="lg:col-span-2">
@@ -109,7 +102,12 @@ export function Footer() {
               <li className="flex items-start gap-2.5 text-slate-400">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
                 {siteConfig.business.email ? (
-                  <a href={mailtoHref(siteConfig.business.email)} className="transition hover:text-brand-200">
+                  <a
+                    href={mailtoHref(siteConfig.business.email)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-brand-200"
+                  >
                     {siteConfig.business.email}
                   </a>
                 ) : (
@@ -118,13 +116,6 @@ export function Footer() {
                     <span className="block text-[0.7rem] text-slate-600">to be published</span>
                   </span>
                 )}
-              </li>
-              <li className="flex items-start gap-2.5 text-slate-500">
-                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
-                <span>
-                  WhatsApp Business
-                  <span className="block text-[0.7rem] text-slate-600">number to be published</span>
-                </span>
               </li>
               <li className="flex items-start gap-2.5 text-slate-400">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
@@ -142,6 +133,8 @@ export function Footer() {
                   <span className="flex flex-wrap gap-x-3 text-xs">
                     <a
                       href={mailtoHref(founder.email)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 transition hover:text-brand-200"
                     >
                       <Mail className="h-3 w-3" aria-hidden="true" /> Email

@@ -1,4 +1,5 @@
 // Server-only module: imported exclusively from route handlers.
+import nodemailer from "nodemailer";
 
 type EnquiryEmailPayload = {
   reference: string;
@@ -19,33 +20,24 @@ export type EmailResult =
   | { status: "failed"; reason: string };
 
 /**
- * Sends the enquiry notification through Resend's HTTPS API.
- * No SDK dependency and no secret ever reaches the browser.
- *
- * Required environment variables (set them in Vercel → Project → Settings → Environment Variables):
- *   RESEND_API_KEY            re_xxxxxxxx            (never NEXT_PUBLIC_)
- *   BUILTWITH_BUSINESS_EMAIL  enquiries@yourdomain.com
- *   ENQUIRY_FROM_EMAIL        BUILTWITH <website@yourdomain.com>  (domain must be verified in Resend)
+ * Sends the enquiry notification directly to builtwith2026@gmail.com.
+ * Supports:
+ *   1. Gmail SMTP via Nodemailer (Set GMAIL_APP_PASSWORD in Vercel)
+ *   2. Resend API (Set RESEND_API_KEY and ENQUIRY_FROM_EMAIL in Vercel)
  */
 export async function sendEnquiryNotification(
   payload: EnquiryEmailPayload,
 ): Promise<EmailResult> {
+  const gmailPass =
+    process.env.GMAIL_APP_PASSWORD?.trim() ||
+    process.env.BUILTWITH_EMAIL_PASSWORD?.trim() ||
+    process.env.SMTP_PASS?.trim();
+  const gmailUser =
+    process.env.GMAIL_USER?.trim() ||
+    process.env.BUILTWITH_BUSINESS_EMAIL?.trim() ||
+    "builtwith2026@gmail.com";
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.BUILTWITH_BUSINESS_EMAIL?.trim();
-  const from = process.env.ENQUIRY_FROM_EMAIL?.trim();
-
-  const missing = [
-    !apiKey && "RESEND_API_KEY",
-    !to && "BUILTWITH_BUSINESS_EMAIL",
-    !from && "ENQUIRY_FROM_EMAIL",
-  ].filter(Boolean) as string[];
-
-  if (missing.length > 0) {
-    return {
-      status: "not_configured",
-      reason: `Missing environment variable(s): ${missing.join(", ")}`,
-    };
-  }
+  const resendFrom = process.env.ENQUIRY_FROM_EMAIL?.trim();
 
   const rows: Array<[string, string]> = [
     ["Reference", payload.reference],
@@ -74,7 +66,7 @@ export async function sendEnquiryNotification(
       <h3 style="margin:22px 0 6px;color:#0f766e">Project description</h3>
       <p style="white-space:pre-wrap;margin:0">${escapeHtml(payload.description)}</p>
       <p style="margin-top:24px;font-size:12px;color:#6b8280">
-        Sent from the builtwith website enquiry form. Reply directly to reach the client.
+        Sent from the BUILTWITH website enquiry form. Reply directly to this email to reach ${escapeHtml(payload.fullName)} (${escapeHtml(payload.email)}).
       </p>
     </div>
   `;
@@ -87,40 +79,78 @@ export async function sendEnquiryNotification(
     payload.description,
   ].join("\n");
 
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: payload.email,
-        subject: `New enquiry ${payload.reference} — ${payload.service}`,
+  // 1. Direct Gmail SMTP via Nodemailer
+  if (gmailPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+          user: gmailUser,
+          pass: gmailPass,
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"BUILTWITH Enquiry" <${gmailUser}>`,
+        to: gmailUser,
+        replyTo: payload.email,
+        subject: `New Enquiry ${payload.reference}: ${payload.fullName} — ${payload.service}`,
         html,
         text,
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
-    });
+      });
 
-    if (!response.ok) {
-      const detail = await response.text().catch(() => "");
+      return { status: "sent" };
+    } catch (error) {
+      console.error("[enquiries] Gmail SMTP error:", error);
       return {
         status: "failed",
-        reason: `Provider responded ${response.status}${detail ? `: ${detail.slice(0, 300)}` : ""}`,
+        reason: error instanceof Error ? error.message : "Gmail SMTP delivery failed",
       };
     }
-
-    return { status: "sent" };
-  } catch (error) {
-    return {
-      status: "failed",
-      reason: error instanceof Error ? error.message : "Unknown email transport error",
-    };
   }
+
+  // 2. Resend API
+  if (apiKey && resendFrom) {
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [gmailUser],
+          reply_to: payload.email,
+          subject: `New enquiry ${payload.reference} — ${payload.service}`,
+          html,
+          text,
+        }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(10_000),
+      });
+
+      if (!response.ok) {
+        const detail = await response.text().catch(() => "");
+        return {
+          status: "failed",
+          reason: `Provider responded ${response.status}${detail ? `: ${detail.slice(0, 300)}` : ""}`,
+        };
+      }
+
+      return { status: "sent" };
+    } catch (error) {
+      return {
+        status: "failed",
+        reason: error instanceof Error ? error.message : "Resend transport error",
+      };
+    }
+  }
+
+  return {
+    status: "not_configured",
+    reason: "No email sending credentials (GMAIL_APP_PASSWORD or RESEND_API_KEY) found.",
+  };
 }
 
 function escapeHtml(value: string) {

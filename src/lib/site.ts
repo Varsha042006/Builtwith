@@ -15,8 +15,17 @@ export function whatsappHref(
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
+export function gmailHref(email: string, subject?: string) {
+  const encTo = encodeURIComponent(email.trim());
+  if (!subject) {
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}`;
+  }
+  const encSubject = encodeURIComponent(subject.trim());
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSubject}`;
+}
+
 export function mailtoHref(email: string, subject?: string) {
-  return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
+  return gmailHref(email, subject);
 }
 
 export function telHref(phone: string) {
