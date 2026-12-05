@@ -8,7 +8,8 @@ import { services } from "@/data/services";
 import { siteConfig, whatsappGreeting } from "@/config/site";
 import { founders } from "@/config/founders";
 import { enquirySchema, type EnquiryApiResult } from "@/lib/enquiry-schema";
-import { mailtoHref, whatsappHref } from "@/lib/site";
+import { whatsappHref } from "@/lib/site";
+import { EmailLink } from "@/components/ui/email-link";
 
 type Values = {
   fullName: string;
@@ -179,15 +180,15 @@ export function EnquiryForm({ presetService = "", sourcePage = "", onDone }: Pro
 
         <div className="mt-5 flex flex-wrap gap-2.5">
           {result.fallbackGmailUrl && !emailDelivered && (
-            <a
-              href={result.fallbackGmailUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <EmailLink
+              email="builtwith2026@gmail.com"
+              gmailUrl={result.fallbackGmailUrl}
+              mailtoUrl={result.fallbackMailtoUrl}
               className="btn btn-primary btn-sm"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               Open in Gmail to Send
-            </a>
+            </EmailLink>
           )}
           <a
             href={

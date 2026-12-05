@@ -15,17 +15,31 @@ export function whatsappHref(
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
-export function gmailHref(email: string, subject?: string) {
-  const encTo = encodeURIComponent(email.trim());
-  if (!subject) {
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}`;
-  }
-  const encSubject = encodeURIComponent(subject.trim());
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSubject}`;
+export function gmailHref(email: string, subject?: string, body?: string) {
+  const params = [`view=cm`, `fs=1`, `to=${encodeURIComponent(email.trim())}`];
+  if (subject?.trim()) params.push(`su=${encodeURIComponent(subject.trim())}`);
+  if (body?.trim()) params.push(`body=${encodeURIComponent(body.trim())}`);
+  return `https://mail.google.com/mail/?${params.join("&")}`;
 }
 
-export function mailtoHref(email: string, subject?: string) {
-  return gmailHref(email, subject);
+export function nativeMailtoHref(email: string, subject?: string, body?: string) {
+  const query: string[] = [];
+  if (subject?.trim()) query.push(`subject=${encodeURIComponent(subject.trim())}`);
+  if (body?.trim()) query.push(`body=${encodeURIComponent(body.trim())}`);
+  const suffix = query.length > 0 ? `?${query.join("&")}` : "";
+  return `mailto:${email.trim()}${suffix}`;
+}
+
+export function isMobileUserAgent() {
+  if (typeof navigator === "undefined") return false;
+  return (
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent))
+  );
+}
+
+export function mailtoHref(email: string, subject?: string, body?: string) {
+  return gmailHref(email, subject, body);
 }
 
 export function telHref(phone: string) {

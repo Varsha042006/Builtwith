@@ -4,7 +4,7 @@ import { AlertTriangle } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { siteConfig } from "@/config/site";
 import { founders } from "@/config/founders";
-import { mailtoHref } from "@/lib/site";
+import { EmailLink } from "@/components/ui/email-link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -48,14 +48,13 @@ export default function PrivacyPage() {
             <p className="mt-3">
               BUILTWITH is an independent digital solutions agency based in {siteConfig.location.region},{" "}
               {siteConfig.location.country}. For privacy questions or enquiries, contact our official business email at{" "}
-              <a
+              <EmailLink
                 className="text-brand-200 underline decoration-brand-400/40 underline-offset-2"
-                href={mailtoHref("builtwith2026@gmail.com", "Privacy Enquiry — BUILTWITH")}
-                target="_blank"
-                rel="noopener noreferrer"
+                email="builtwith2026@gmail.com"
+                subject="Privacy Enquiry — BUILTWITH"
               >
                 builtwith2026@gmail.com
-              </a>
+              </EmailLink>
               .
             </p>
           </section>

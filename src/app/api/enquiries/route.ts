@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { enquiries } from "@/db/schema";
 import { enquirySchema } from "@/lib/enquiry-schema";
 import { sendEnquiryNotification } from "@/lib/email";
+import { gmailHref, nativeMailtoHref } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -132,13 +133,15 @@ export async function POST(request: Request) {
   const fallbackSubject = `Project Enquiry (${reference}): ${data.fullName} — ${data.service}`;
   const fallbackBody = `Hello BUILTWITH Team,\n\nI would like to discuss a project with BUILTWITH.\n\nProject Reference: ${reference}\nFull Name: ${data.fullName}\nEmail Address: ${data.email}\nPhone / WhatsApp: ${data.phone}\nCompany: ${data.company || "—"}\nService Needed: ${data.service}\nBudget Range: ${data.budget || "—"}\nExpected Timeline: ${data.timeline || "—"}\n\nProject Scope & Requirements:\n${data.description}\n\nBest regards,\n${data.fullName}`;
 
-  const fallbackGmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=builtwith2026@gmail.com&su=${encodeURIComponent(fallbackSubject)}&body=${encodeURIComponent(fallbackBody)}`;
+  const fallbackGmailUrl = gmailHref("builtwith2026@gmail.com", fallbackSubject, fallbackBody);
+  const fallbackMailtoUrl = nativeMailtoHref("builtwith2026@gmail.com", fallbackSubject, fallbackBody);
 
   return NextResponse.json({
     ok: true,
     reference,
     emailStatus: emailResult.status,
     fallbackGmailUrl,
+    fallbackMailtoUrl,
     message:
       emailResult.status === "sent"
         ? "Your enquiry has been delivered directly to builtwith2026@gmail.com."

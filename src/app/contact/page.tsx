@@ -7,7 +7,8 @@ import { Faq } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
 import { founders } from "@/config/founders";
 import { siteConfig } from "@/config/site";
-import { mailtoHref, telHref } from "@/lib/site";
+import { telHref } from "@/lib/site";
+import { EmailLink } from "@/components/ui/email-link";
 
 export const metadata: Metadata = {
   title: "Contact BUILTWITH",
@@ -63,10 +64,9 @@ export default function ContactPage() {
                 Primary inbox for client inquiries, scopes, and project agreements.
               </p>
               <div className="mt-3.5">
-                <a
-                  href={mailtoHref(siteConfig.business.email ?? "builtwith2026@gmail.com", "Project Enquiry — BUILTWITH")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <EmailLink
+                  email={siteConfig.business.email ?? "builtwith2026@gmail.com"}
+                  subject="Project Enquiry — BUILTWITH"
                   className="flex items-center gap-3 rounded-xl border border-brand-400/25 bg-brand-500/10 p-3.5 text-slate-200 transition hover:border-brand-300 hover:bg-brand-500/20 hover:text-white"
                 >
                   <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-500/20 text-brand-300">
@@ -78,7 +78,7 @@ export default function ContactPage() {
                       {siteConfig.business.email ?? "builtwith2026@gmail.com"}
                     </p>
                   </div>
-                </a>
+                </EmailLink>
               </div>
             </div>
 
@@ -101,15 +101,14 @@ export default function ContactPage() {
                         <Phone className="h-3.5 w-3.5 text-brand-400" aria-hidden="true" />
                         {founder.phone}
                       </a>
-                      <a
-                        href={mailtoHref(founder.email, "Hello BUILTWITH")}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <EmailLink
+                        email={founder.email}
+                        subject="Hello BUILTWITH"
                         className="flex items-center gap-2 break-all text-slate-400 transition hover:text-brand-200"
                       >
                         <Mail className="h-3.5 w-3.5 shrink-0 text-brand-400" aria-hidden="true" />
                         {founder.email}
-                      </a>
+                      </EmailLink>
                     </div>
                   </li>
                 ))}

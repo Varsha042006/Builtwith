@@ -6,7 +6,8 @@ import { FooterWordmark } from "@/components/layout/footer-wordmark";
 import { siteConfig } from "@/config/site";
 import { founders } from "@/config/founders";
 import { services } from "@/data/services";
-import { mailtoHref, telHref } from "@/lib/site";
+import { telHref } from "@/lib/site";
+import { EmailLink } from "@/components/ui/email-link";
 
 const businessSocials = [
   { label: "Instagram", href: siteConfig.business.instagram, Icon: InstagramIcon },
@@ -102,14 +103,12 @@ export function Footer() {
               <li className="flex items-start gap-2.5 text-slate-400">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
                 {siteConfig.business.email ? (
-                  <a
-                    href={mailtoHref(siteConfig.business.email)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <EmailLink
+                    email={siteConfig.business.email}
                     className="transition hover:text-brand-200"
                   >
                     {siteConfig.business.email}
-                  </a>
+                  </EmailLink>
                 ) : (
                   <span className="text-slate-500">
                     Official business email
@@ -131,14 +130,12 @@ export function Footer() {
                 <li key={founder.id} className="text-slate-400">
                   <span className="block text-slate-300">{founder.name}</span>
                   <span className="flex flex-wrap gap-x-3 text-xs">
-                    <a
-                      href={mailtoHref(founder.email)}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <EmailLink
+                      email={founder.email}
                       className="inline-flex items-center gap-1 transition hover:text-brand-200"
                     >
                       <Mail className="h-3 w-3" aria-hidden="true" /> Email
-                    </a>
+                    </EmailLink>
                     <a
                       href={telHref(founder.phoneHref)}
                       className="inline-flex items-center gap-1 transition hover:text-brand-200"

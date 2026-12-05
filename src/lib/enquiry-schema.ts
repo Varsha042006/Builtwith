@@ -50,4 +50,5 @@ export type EnquiryApiResult = {
   message?: string;
   fieldErrors?: Partial<Record<EnquiryField, string>>;
   fallbackGmailUrl?: string;
+  fallbackMailtoUrl?: string;
 };

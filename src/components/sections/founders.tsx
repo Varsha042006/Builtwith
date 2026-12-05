@@ -33,7 +33,8 @@ import {
 import { founders } from "@/config/founders";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/social-icons";
-import { mailtoHref, telHref } from "@/lib/site";
+import { telHref } from "@/lib/site";
+import { EmailLink } from "@/components/ui/email-link";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const SWIPE_DISTANCE = 48;
@@ -542,17 +543,16 @@ export function Founders() {
                           </a>
                         )}
 
-                        <a
-                          href={mailtoHref(founder.email, `Hello ${founder.name} — BUILTWITH`)}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <EmailLink
+                          email={founder.email}
+                          subject={`Hello ${founder.name} — BUILTWITH`}
                           draggable={false}
                           tabIndex={isActive ? 0 : -1}
                           aria-label={`Email ${founder.name}`}
                           className="grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-slate-200 transition hover:border-brand-300/50 hover:bg-brand-500/20 hover:text-brand-100"
                         >
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
+                        </EmailLink>
 
                         <a
                           href={telHref(founder.phoneHref)}

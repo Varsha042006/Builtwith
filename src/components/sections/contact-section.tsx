@@ -7,7 +7,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { GlassHoverCard } from "@/components/ui/glass-hover-card";
 import { StartProjectButton } from "@/components/ui/start-project-button";
-import { mailtoHref, telHref, whatsappHref } from "@/lib/site";
+import { telHref, whatsappHref } from "@/lib/site";
+import { EmailLink } from "@/components/ui/email-link";
 
 export function ContactSection() {
   const businessWhatsApp = whatsappHref(siteConfig.business.whatsappNumber, whatsappGreeting);
@@ -61,10 +62,8 @@ export function ContactSection() {
                     <ul className="mt-4 space-y-3 text-sm">
                       {businessEmail && (
                         <li>
-                          <a
-                            href={mailtoHref(businessEmail)}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <EmailLink
+                            email={businessEmail}
                             className="group/item flex items-center gap-3"
                           >
                             <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-500/10 text-brand-300 transition duration-300 group-hover/item:scale-110 group-hover/item:bg-brand-400/20 group-hover/item:text-brand-100">
@@ -74,7 +73,7 @@ export function ContactSection() {
                               <span className="block text-slate-200 transition group-hover/item:text-white">{businessEmail}</span>
                               <span className="text-[0.66rem] text-slate-500">Official business email</span>
                             </span>
-                          </a>
+                          </EmailLink>
                         </li>
                       )}
                       {businessWhatsApp && (
@@ -112,14 +111,13 @@ export function ContactSection() {
                           >
                             <Phone className="h-3 w-3" aria-hidden="true" /> {founder.phone}
                           </a>
-                          <a
-                            href={mailtoHref(founder.email, "Hello BUILTWITH")}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <EmailLink
+                            email={founder.email}
+                            subject="Hello BUILTWITH"
                             className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-brand-200"
                           >
                             <Mail className="h-3 w-3" aria-hidden="true" /> {founder.email}
-                          </a>
+                          </EmailLink>
                           {founder.socials.linkedin && (
                             <a
                               href={founder.socials.linkedin}
