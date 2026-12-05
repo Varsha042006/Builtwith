@@ -1,18 +1,10 @@
 // Server-only module: imported exclusively from route handlers.
 import nodemailer from "nodemailer";
-
-type EnquiryEmailPayload = {
-  reference: string;
-  fullName: string;
-  email: string;
-  phone: string;
-  company?: string;
-  service: string;
-  budget?: string;
-  timeline?: string;
-  description: string;
-  sourcePage?: string;
-};
+import {
+  buildEnquiryEmailHtml,
+  buildEnquiryEmailText,
+  type EnquiryEmailPayload,
+} from "@/lib/email-template";
 
 export type EmailResult =
   | { status: "sent" }
@@ -39,45 +31,8 @@ export async function sendEnquiryNotification(
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const resendFrom = process.env.ENQUIRY_FROM_EMAIL?.trim();
 
-  const rows: Array<[string, string]> = [
-    ["Reference", payload.reference],
-    ["Name", payload.fullName],
-    ["Email", payload.email],
-    ["Phone / WhatsApp", payload.phone],
-    ["Company", payload.company || "—"],
-    ["Service", payload.service],
-    ["Budget", payload.budget || "—"],
-    ["Timeline", payload.timeline || "—"],
-    ["Submitted from", payload.sourcePage || "—"],
-  ];
-
-  const html = `
-    <div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#0b1414;line-height:1.6">
-      <h2 style="margin:0 0 4px;color:#0f766e">New project enquiry — BUILTWITH</h2>
-      <p style="margin:0 0 18px;color:#4b6360">Reference ${payload.reference}</p>
-      <table style="border-collapse:collapse;width:100%;max-width:620px">
-        ${rows
-          .map(
-            ([label, value]) =>
-              `<tr><td style="padding:8px 12px;border:1px solid #d7e4e1;background:#f3faf8;font-weight:600;width:38%">${escapeHtml(label)}</td><td style="padding:8px 12px;border:1px solid #d7e4e1">${escapeHtml(value)}</td></tr>`,
-          )
-          .join("")}
-      </table>
-      <h3 style="margin:22px 0 6px;color:#0f766e">Project description</h3>
-      <p style="white-space:pre-wrap;margin:0">${escapeHtml(payload.description)}</p>
-      <p style="margin-top:24px;font-size:12px;color:#6b8280">
-        Sent from the BUILTWITH website enquiry form. Reply directly to this email to reach ${escapeHtml(payload.fullName)} (${escapeHtml(payload.email)}).
-      </p>
-    </div>
-  `;
-
-  const text = [
-    `New project enquiry — BUILTWITH (${payload.reference})`,
-    ...rows.map(([label, value]) => `${label}: ${value}`),
-    "",
-    "Project description:",
-    payload.description,
-  ].join("\n");
+  const html = buildEnquiryEmailHtml(payload);
+  const text = buildEnquiryEmailText(payload);
 
   // 1. Direct Gmail SMTP via Nodemailer
   if (gmailPass) {
@@ -151,13 +106,4 @@ export async function sendEnquiryNotification(
     status: "not_configured",
     reason: "No email sending credentials (GMAIL_APP_PASSWORD or RESEND_API_KEY) found.",
   };
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
 }
