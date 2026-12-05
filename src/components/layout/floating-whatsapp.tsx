@@ -29,7 +29,7 @@ export function FloatingWhatsApp() {
   }, [open]);
 
   return (
-    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-3 sm:right-5">
+    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-4 z-40 flex flex-col items-start gap-3 sm:left-5">
       <AnimatePresence>
         {open && (
           <motion.div

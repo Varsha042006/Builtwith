@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Manrope, Sora } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { EnquiryProvider } from "@/components/providers/enquiry-provider";
 import { Header } from "@/components/layout/header";
@@ -10,6 +11,7 @@ import { BrandIntro } from "@/components/intro/brand-intro";
 import { LandingGlassShader } from "@/components/ui/landing-glass-shader";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/site";
+import "@/types/elevenlabs.d";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -161,11 +163,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer />
           <FloatingWhatsApp />
+          {/* ElevenLabs ConvAI voice widget — single collapsed icon fixed bottom-right on all pages */}
+          <elevenlabs-convai
+            agent-id="agent_0901m8nxacrmefvbhw1ja7qpcs28"
+            variant="tiny"
+            placement="bottom-right"
+            start-collapsed="always"
+            dismissible="true"
+          />
         </EnquiryProvider>
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema]) }}
+        />
+        {/* ElevenLabs ConvAI embed script — loaded after page is interactive */}
+        <Script
+          src="https://unpkg.com/@elevenlabs/convai-widget-embed"
+          strategy="afterInteractive"
         />
       </body>
     </html>
